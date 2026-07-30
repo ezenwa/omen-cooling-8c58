@@ -2,6 +2,23 @@
 
 Todos los cambios relevantes se documentarán en este archivo.
 
+## [1.3.0] - 2026-07-30
+
+### Añadido
+
+- Aplicación automática del perfil térmico al cambiar el selector con ratón,
+  teclado o tecnologías de asistencia.
+- Estado de carga mientras D-Bus procesa el cambio de perfil.
+- Restauración visual del perfil activo si el firmware rechaza la operación.
+
+### Cambiado
+
+- Eliminación del botón de confirmación para cambiar el nivel de refrigeración.
+
+### Corregido
+
+- Generación reproducible del instalador con metadatos normalizados.
+
 ## [1.2.1] - 2026-07-29
 
 ### Corregido

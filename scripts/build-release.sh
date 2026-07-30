@@ -5,15 +5,21 @@ set -Eeuo pipefail
 
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 readonly PROJECT_DIR
-readonly VERSION="${1:-1.2.1}"
+readonly VERSION="${1:-1.3.0}"
 readonly DIST_DIR="${PROJECT_DIR}/dist"
 readonly BUNDLE_NAME="omen-cooling-8C58-installer"
 readonly BUNDLE_DIR="${DIST_DIR}/${BUNDLE_NAME}"
 readonly ARCHIVE_NAME="${BUNDLE_NAME}-${VERSION}.tar.zst"
 readonly CHECKSUM_TEMP="${DIST_DIR}/.SHA256SUMS.tmp"
+readonly RELEASE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 
 [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]] || {
     printf 'Versión inválida: %s\n' "${VERSION}" >&2
+    exit 1
+}
+
+[[ "${RELEASE_EPOCH}" =~ ^[0-9]+$ ]] || {
+    printf 'SOURCE_DATE_EPOCH inválido: %s\n' "${RELEASE_EPOCH}" >&2
     exit 1
 }
 
@@ -75,7 +81,16 @@ mv -- "${CHECKSUM_TEMP}" "${BUNDLE_DIR}/SHA256SUMS"
 
 (
     cd -- "${DIST_DIR}"
-    tar --zstd -cf "${ARCHIVE_NAME}" "${BUNDLE_NAME}"
+    tar \
+        --sort=name \
+        --mtime="@${RELEASE_EPOCH}" \
+        --owner=0 \
+        --group=0 \
+        --numeric-owner \
+        --format=gnu \
+        --zstd \
+        -cf "${ARCHIVE_NAME}" \
+        "${BUNDLE_NAME}"
     sha256sum "${ARCHIVE_NAME}" >"${ARCHIVE_NAME}.sha256"
 )
 

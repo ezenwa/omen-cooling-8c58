@@ -97,7 +97,10 @@ PlasmoidItem {
     }
 
     function setCoolingLevel(level) {
-        if (!available || busy || coolingLevels.indexOf(level) < 0) {
+        if (!available
+                || busy
+                || coolingLevels.indexOf(level) < 0
+                || level === coolingLevel) {
             return;
         }
         requestedLevel = level;
@@ -170,6 +173,7 @@ PlasmoidItem {
             available = true;
             errorMessage = "";
         } else {
+            selectedIndex = levelIndex(coolingLevel);
             errorMessage = "No se pudo aplicar " + levelLabel(requestedLevel)
                 + ". El nivel anterior continúa activo.";
         }
@@ -377,9 +381,24 @@ PlasmoidItem {
                 enabled: root.available && !root.busy
 
                 Accessible.name: "Nivel de refrigeración OMEN"
-                Accessible.description: "Selecciona Frío, Equilibrado, Rendimiento o MAX"
+                Accessible.description: "Selecciona y aplica automáticamente Frío, Equilibrado, Rendimiento o MAX"
 
-                onMoved: root.selectedIndex = Math.round(value)
+                onValueChanged: {
+                    const index = Math.round(value);
+                    if (index !== root.selectedIndex) {
+                        root.selectedIndex = index;
+                        if (!pressed) {
+                            root.setCoolingLevel(root.selectedLevel);
+                        }
+                    }
+                }
+
+                onPressedChanged: {
+                    if (!pressed) {
+                        root.selectedIndex = Math.round(value);
+                        root.setCoolingLevel(root.selectedLevel);
+                    }
+                }
             }
 
             RowLayout {
@@ -414,25 +433,6 @@ PlasmoidItem {
                 text: root.selectedDescription
                 color: Kirigami.Theme.disabledTextColor
                 wrapMode: Text.WordWrap
-            }
-
-            QQC2.Button {
-                Layout.fillWidth: true
-                enabled: root.available
-                    && !root.busy
-                    && root.selectedLevel !== root.coolingLevel
-                text: root.busy
-                    ? "Aplicando…"
-                    : (root.selectedLevel === root.coolingLevel
-                        ? "Nivel activo: " + root.selectedLabel
-                        : "Aplicar " + root.selectedLabel)
-                icon.name: root.selectedLevel === "max"
-                    ? "temperature-warm"
-                    : "dialog-ok-apply"
-
-                Accessible.description: "Aplica el nivel " + root.selectedLabel
-
-                onClicked: root.setCoolingLevel(root.selectedLevel)
             }
 
             QQC2.Label {
