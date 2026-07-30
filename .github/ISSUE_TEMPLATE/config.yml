@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reporte privado de seguridad
+    url: https://github.com/ezenwa/omen-cooling-8c58/security/advisories/new
+    about: Informa vulnerabilidades sin exponer detalles públicamente.
+  - name: Soporte y requisitos
+    url: https://github.com/ezenwa/omen-cooling-8c58/blob/main/SUPPORT.md
+    about: Revisa el alcance y los datos necesarios antes de abrir un Issue.

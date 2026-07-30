@@ -1,12 +1,30 @@
 # OMEN Cooling 8C58
 
+[![Validate](https://github.com/ezenwa/omen-cooling-8c58/actions/workflows/validate.yml/badge.svg)](https://github.com/ezenwa/omen-cooling-8c58/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/ezenwa/omen-cooling-8c58)](https://github.com/ezenwa/omen-cooling-8c58/releases/latest)
+[![License](https://img.shields.io/github/license/ezenwa/omen-cooling-8c58)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-CachyOS%20%7C%20Arch-1793D1)](https://cachyos.org/)
+[![Plasma](https://img.shields.io/badge/Plasma-6-1D99F3)](https://kde.org/plasma-desktop/)
+
+![OMEN Cooling 8C58: perfiles térmicos para Plasma 6](docs/assets/social-preview.webp)
+
 Widget de Plasma 6 e instalador reproducible para controlar los perfiles
 térmicos y **MAX Fan** en el HP OMEN Transcend 14 con placa base `8C58`.
+
+Creado y mantenido por
+**[Joshua Ezenwa Carrasco](https://github.com/ezenwa)**.
 
 > [!WARNING]
 > Este proyecto reemplaza `hp-wmi` mediante DKMS y controla hardware desde un
 > daemon con privilegios de root. Está probado exclusivamente en la placa
 > `8C58` con CachyOS/Arch Linux. No lo instales en otros modelos.
+
+## Estado del proyecto
+
+- Versión estable: `1.2.0`
+- Hardware verificado: HP OMEN Transcend 14, placa `8C58`
+- Plataforma principal: CachyOS/Arch Linux, Plasma 6
+- Estado: funcional y validado físicamente
 
 ## Funciones
 
@@ -18,6 +36,13 @@ térmicos y **MAX Fan** en el HP OMEN Transcend 14 con placa base `8C58`.
 - Política D-Bus restringida al usuario que realiza la instalación.
 - Respaldo automático de archivos existentes antes de instalar.
 - Verificador de placa, DKMS, perfiles, daemon, D-Bus y plasmoide.
+
+## Vista previa
+
+![Vista ilustrativa del widget OMEN Cooling en Plasma 6](docs/assets/widget-preview.webp)
+
+> Vista ilustrativa basada en la interfaz real. Las RPM dependen de la carga,
+> temperatura y decisiones del firmware de cada equipo.
 
 ## Qué controla realmente
 
@@ -80,8 +105,23 @@ Consulta:
 
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Pruebas](docs/TESTING.md)
+- [Proceso de publicación](docs/RELEASING.md)
 - [Cómo contribuir](CONTRIBUTING.md)
+- [Soporte](SUPPORT.md)
+- [Política de seguridad](SECURITY.md)
 - [Avisos de terceros](THIRD_PARTY_NOTICES.md)
+
+## Estructura del repositorio
+
+```text
+src/
+├── driver/       Fuentes DKMS de hp-wmi y hp-rgb-lighting
+├── plasmoid/     Widget de Plasma 6
+└── service/      Daemon D-Bus
+packaging/        Instalador, verificador y políticas del sistema
+scripts/          Validación y construcción reproducible de releases
+docs/             Arquitectura, pruebas y publicación
+```
 
 ## Seguridad y recuperación
 
@@ -94,6 +134,9 @@ Consulta:
 - Si DKMS no compila, el proceso termina sin probar módulos alternativos.
 
 ## Créditos y licencia
+
+**Autor y mantenedor:** Joshua Ezenwa Carrasco
+([@ezenwa](https://github.com/ezenwa)).
 
 El daemon se deriva de [OmenCtl](https://github.com/yunusemreyl/OmenCtl),
 desarrollado por Yunus Emre YILMAZ y colaboradores. Los módulos conservan los

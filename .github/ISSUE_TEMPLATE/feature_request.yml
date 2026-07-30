@@ -1,0 +1,30 @@
+name: Proponer una mejora
+description: Sugiere una mejora segura dentro del alcance de 8C58.
+title: "[Mejora]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    attributes:
+      label: Problema
+      description: ¿Qué necesidad concreta resolvería?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Solución propuesta
+      description: Explica comportamiento, interfaz y fallback.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Riesgos
+      description: Considera firmware, temperatura, rendimiento, permisos y recuperación.
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Alcance
+      options:
+        - label: La propuesta no depende de comandos EC/WMI no documentados.
+          required: true

@@ -1,0 +1,53 @@
+name: Reportar un error
+description: Informa un problema reproducible en una placa 8C58.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: checkboxes
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: Confirmé que la placa es 8C58.
+          required: true
+        - label: Reinicié después de instalar DKMS.
+          required: true
+        - label: Revisé que no exista un Issue equivalente.
+          required: true
+  - type: input
+    attributes:
+      label: Modelo
+      placeholder: HP OMEN Transcend 14…
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Distribución y kernel
+      placeholder: CachyOS, 7.x.x-cachyos
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Descripción
+      description: Explica qué ocurrió y qué esperabas.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Salida de verify.sh
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Registros adicionales
+      description: Elimina nombres, rutas personales y credenciales.

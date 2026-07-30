@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si utilizas este proyecto, cita este repositorio."
+title: "OMEN Cooling 8C58"
+abstract: >-
+  Widget de Plasma 6 e instalador reproducible para controlar perfiles
+  térmicos y MAX Fan en el HP OMEN Transcend 14 con placa 8C58.
+authors:
+  - family-names: "Carrasco"
+    given-names: "Joshua Ezenwa"
+    alias: "ezenwa"
+version: "1.2.0"
+date-released: 2026-07-29
+license: GPL-3.0-only
+repository-code: "https://github.com/ezenwa/omen-cooling-8c58"
+url: "https://github.com/ezenwa/omen-cooling-8c58"
+keywords:
+  - HP OMEN
+  - Linux
+  - Plasma 6
+  - thermal profiles
+  - fan control
+  - DKMS

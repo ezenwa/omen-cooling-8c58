@@ -3,6 +3,8 @@
 Este paquete restaura la configuración funcional del HP OMEN Transcend 14
 con placa `8C58` después de formatear CachyOS o Arch Linux.
 
+Autor y mantenedor: [Joshua Ezenwa Carrasco](https://github.com/ezenwa).
+
 Incluye:
 
 - `hp-wmi` y `hp-rgb-lighting` 1.2.3 mediante DKMS;

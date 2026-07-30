@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Ezenwa
+    SPDX-FileCopyrightText: 2026 Joshua Ezenwa Carrasco
     SPDX-License-Identifier: MIT
 */
 

@@ -30,5 +30,6 @@ Yunus Emre YILMAZ y se basa parcialmente en `hp-wmi` y `hp-omen-rgb`.
 
 ## Plasmoide
 
-`src/plasmoid/` es copyright © 2026 Ezenwa y está licenciado bajo MIT, según
-los identificadores SPDX incluidos en el código y `LICENSES/MIT.txt`.
+`src/plasmoid/` es copyright © 2026 Joshua Ezenwa Carrasco y está licenciado
+bajo MIT, según los identificadores SPDX incluidos en el código y
+`LICENSES/MIT.txt`.

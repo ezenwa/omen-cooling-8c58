@@ -3,14 +3,17 @@
     "KPlugin": {
         "Name": "OMEN MAX Fan",
         "Id": "com.ezenwa.omenmaxfan",
-        "Description": "Controla los perfiles térmicos y MAX Fan mediante OMEN Command Center for Linux",
+        "Description": "Controla los perfiles térmicos y MAX Fan en equipos HP OMEN compatibles",
         "Category": "System Information",
         "Icon": "temperature-warm",
         "Authors": [
             {
-                "Name": "Ezenwa"
+                "Name": "Joshua Ezenwa Carrasco",
+                "Email": "306071+ezenwa@users.noreply.github.com"
             }
         ],
+        "Website": "https://github.com/ezenwa/omen-cooling-8c58",
+        "BugReportUrl": "https://github.com/ezenwa/omen-cooling-8c58/issues",
         "Version": "1.2.0",
         "License": "MIT"
     },
