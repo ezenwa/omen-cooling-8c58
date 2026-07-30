@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Name": "OMEN MAX Fan",
+        "Id": "com.ezenwa.omenmaxfan",
+        "Description": "Controla los perfiles térmicos y MAX Fan mediante OMEN Command Center for Linux",
+        "Category": "System Information",
+        "Icon": "temperature-warm",
+        "Authors": [
+            {
+                "Name": "Ezenwa"
+            }
+        ],
+        "Version": "1.2.0",
+        "License": "MIT"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
