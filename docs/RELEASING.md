@@ -18,7 +18,7 @@
 
    ```bash
    cd dist
-   sha256sum -c omen-cooling-8C58-installer-1.2.1.tar.zst.sha256
+   sha256sum -c omen-cooling-8C58-installer-1.3.0.tar.zst.sha256
    ```
 
 4. Extrae el paquete en un directorio temporal y ejecuta
