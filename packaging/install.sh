@@ -3,7 +3,8 @@
 
 set -Eeuo pipefail
 
-readonly INSTALLER_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+INSTALLER_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+readonly INSTALLER_DIR
 readonly PAYLOAD_DIR="${INSTALLER_DIR}/payload"
 readonly DKMS_NAME="hp-rgb-lighting"
 readonly DKMS_VERSION="1.2.3"
@@ -266,7 +267,7 @@ main() {
 
     log "Instalación terminada correctamente."
     log "Reinicia el equipo y después ejecuta: ${INSTALLER_DIR}/verify.sh"
-    log "Tras reiniciar, añade “OMEN MAX Fan” al panel desde los widgets de Plasma."
+    log "Tras reiniciar, añade \"OMEN MAX Fan\" al panel desde los widgets de Plasma."
 }
 
 main "$@"

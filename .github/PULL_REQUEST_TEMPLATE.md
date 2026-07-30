@@ -11,7 +11,7 @@ Describe el cambio y por qué es necesario.
 ## Validación
 
 - [ ] Ejecuté `make check`.
-- [ ] Ejecuté `make dist VERSION=1.2.0` si modifiqué el empaquetado.
+- [ ] Ejecuté `make dist` si modifiqué el empaquetado.
 - [ ] Extraje el artefacto y ejecuté `./install.sh --check`.
 - [ ] Documenté cualquier prueba física realizada.
 

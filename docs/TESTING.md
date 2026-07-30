@@ -20,9 +20,9 @@ Comprueba:
 ## Artefacto
 
 ```bash
-make dist VERSION=1.2.0
+make dist
 tmp_dir="$(mktemp -d)"
-tar --zstd -xf dist/omen-cooling-8C58-installer-1.2.0.tar.zst -C "$tmp_dir"
+tar --zstd -xf dist/omen-cooling-8C58-installer-1.2.1.tar.zst -C "$tmp_dir"
 "$tmp_dir/omen-cooling-8C58-installer/install.sh" --check
 ```
 

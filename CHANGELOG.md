@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes se documentarán en este archivo.
 
+## [1.2.1] - 2026-07-29
+
+### Corregido
+
+- Compatibilidad completa con ShellCheck en GitHub Actions.
+- Generación del manifiesto interno sin leer y escribir sobre la misma ruta.
+- Validación reproducible del instalador en Ubuntu y CachyOS/Arch.
+
 ## [1.2.0] - 2026-07-29
 
 ### Añadido

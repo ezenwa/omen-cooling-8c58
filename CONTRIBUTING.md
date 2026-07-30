@@ -11,7 +11,7 @@ técnica, revisión del controlador y pruebas físicas en ese hardware.
 1. Crea una rama descriptiva desde `main`.
 2. Haz el cambio mínimo necesario.
 3. Ejecuta `make check`.
-4. Si modificaste el empaquetado, ejecuta `make dist VERSION=1.2.0`.
+4. Si modificaste el empaquetado, ejecuta `make dist`.
 5. Extrae el artefacto y ejecuta `./install.sh --check`.
 6. Documenta las pruebas físicas realizadas.
 

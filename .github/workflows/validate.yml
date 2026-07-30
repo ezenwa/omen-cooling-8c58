@@ -21,8 +21,8 @@ jobs:
         run: make check
 
       - name: Build release archive
-        run: make dist VERSION=1.2.0
+        run: make dist
 
       - name: Verify archive checksum
         working-directory: dist
-        run: sha256sum --check omen-cooling-8C58-installer-1.2.0.tar.zst.sha256
+        run: sha256sum --check omen-cooling-8C58-installer-1.2.1.tar.zst.sha256

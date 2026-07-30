@@ -3,12 +3,14 @@
 
 set -Eeuo pipefail
 
-readonly PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-readonly VERSION="${1:-1.2.0}"
+PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+readonly PROJECT_DIR
+readonly VERSION="${1:-1.2.1}"
 readonly DIST_DIR="${PROJECT_DIR}/dist"
 readonly BUNDLE_NAME="omen-cooling-8C58-installer"
 readonly BUNDLE_DIR="${DIST_DIR}/${BUNDLE_NAME}"
 readonly ARCHIVE_NAME="${BUNDLE_NAME}-${VERSION}.tar.zst"
+readonly CHECKSUM_TEMP="${DIST_DIR}/.SHA256SUMS.tmp"
 
 [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]] || {
     printf 'Versión inválida: %s\n' "${VERSION}" >&2
@@ -67,8 +69,9 @@ install -m 0644 \
     cd -- "${BUNDLE_DIR}"
     find . -type f ! -name SHA256SUMS -print0 \
         | sort -z \
-        | xargs -0 sha256sum >SHA256SUMS
-)
+        | xargs -0 sha256sum
+) >"${CHECKSUM_TEMP}"
+mv -- "${CHECKSUM_TEMP}" "${BUNDLE_DIR}/SHA256SUMS"
 
 (
     cd -- "${DIST_DIR}"

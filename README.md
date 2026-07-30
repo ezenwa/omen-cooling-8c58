@@ -21,7 +21,7 @@ Creado y mantenido por
 
 ## Estado del proyecto
 
-- Versión estable: `1.2.0`
+- Versión estable: `1.2.1`
 - Hardware verificado: HP OMEN Transcend 14, placa `8C58`
 - Plataforma principal: CachyOS/Arch Linux, Plasma 6
 - Estado: funcional y validado físicamente
@@ -64,14 +64,14 @@ porcentaje ficticio.
 
 Descarga desde [Releases](../../releases/latest):
 
-- `omen-cooling-8C58-installer-1.2.0.tar.zst`
-- `omen-cooling-8C58-installer-1.2.0.tar.zst.sha256`
+- `omen-cooling-8C58-installer-1.2.1.tar.zst`
+- `omen-cooling-8C58-installer-1.2.1.tar.zst.sha256`
 
 Verifica y extrae:
 
 ```bash
-sha256sum -c omen-cooling-8C58-installer-1.2.0.tar.zst.sha256
-tar --zstd -xf omen-cooling-8C58-installer-1.2.0.tar.zst
+sha256sum -c omen-cooling-8C58-installer-1.2.1.tar.zst.sha256
+tar --zstd -xf omen-cooling-8C58-installer-1.2.1.tar.zst
 cd omen-cooling-8C58-installer
 ./install.sh --check
 ./install.sh
@@ -94,7 +94,7 @@ políticas del sistema.
 
 ```bash
 make check
-make dist VERSION=1.2.0
+make dist
 ```
 
 `make check` valida Bash, Python, JSON, XML, QML cuando las herramientas están
